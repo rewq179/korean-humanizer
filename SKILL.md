@@ -18,7 +18,7 @@ Decide before running the scanner.
 | Spelling, spacing, grammar only ("맞춤법 검사", "맞춤법 틀린 데 있어?") | Read only `grammar/GUIDE.md` and follow that document's procedure and output |
 | Notation consistency only ("용어 통일", "문체 통일", "스타일 맞춰줘") | Read only `style/GUIDE.md` and follow that document's procedure and output |
 | Both notation unification and spell checking | Run `style/GUIDE.md` then `grammar/GUIDE.md`. The earlier result is the next input, and each document's output is produced in turn |
-| Anything else (AI style, polishing, `/korean-humanizer`, called by another skill through the `Skill` tool) | The full §절차 below |
+| Anything else (AI style, polishing, called by name, called by another skill) | The full §절차 below |
 
 ## 심각도
 
@@ -56,7 +56,7 @@ The reference documents are the single source for pattern details (detection, fi
 | 구조 | 21~24, 49 | `references/structure-patterns.md` |
 | 번역투 | 25~36, 40, 43, 45~48 | `references/translation-ese-patterns.md` |
 
-Reading scope: for only the patterns where a fix candidate was found, Grep `^## 패턴 N:` in that category's document and read up to the next `## `. The count thresholds and exceptions are in that section (pattern 25 is 2 or more in the same paragraph). If a full analysis is requested, read all the documents.
+Reading scope: for only the patterns where a fix candidate was found, search for `^## 패턴 N:` in that category's document and read up to the next `## `. The count thresholds and exceptions are in that section (pattern 25 is 2 or more in the same paragraph). If a full analysis is requested, read all the documents.
 
 **Do not attach a pattern number or severity to a finding whose section you did not read** — write only the source quote and the reason for the fix, and leave it out of the naturalness-grade count as well. Without the section, the number and severity have no basis.
 

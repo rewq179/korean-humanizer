@@ -1,6 +1,6 @@
 # korean-humanizer
 
-> 한국어 글에서 AI 티와 번역투를 걷어내는 Claude Code 스킬
+> 한국어 글에서 AI 티와 번역투를 걷어내는 AI 에이전트 스킬 (Claude Code, Codex 등)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -8,7 +8,7 @@
 
 [DaleSeo/korean-skills](https://github.com/DaleSeo/korean-skills)를 바탕으로 [leeandev/stop-slop-ko](https://github.com/leeandev/stop-slop-ko)와 [115dkk/good-korean-claude](https://github.com/115dkk/good-korean-claude)의 규칙을 합치고 고친 파생 프로젝트입니다.
 
-> **English**: A Claude Code skill that removes AI-sounding phrasing and translationese from Korean text while preserving its meaning. It also unifies notation and checks spelling.
+> **English**: An agent skill for Claude Code, Codex and other tools that support the [Agent Skills](https://agentskills.io) format. It removes AI-sounding phrasing and translationese from Korean text while preserving its meaning. It also unifies notation and checks spelling.
 
 ## 이렇게 바뀝니다
 
@@ -30,27 +30,29 @@
 
 ## 설치
 
-Claude Code의 개인 스킬 폴더에 내려받습니다.
+사용하는 에이전트의 스킬 폴더에 내려받습니다. 아래 명령은 macOS, Linux, Windows PowerShell에서 똑같이 씁니다.
 
-**macOS / Linux**
+**Claude Code**
 
 ```bash
-git clone https://github.com/rewq179/korean-humanizer.git ~/.claude/skills/korean-humanizer
+git clone https://github.com/rewq179/korean-humanizer.git "$HOME/.claude/skills/korean-humanizer"
 ```
 
-**Windows (PowerShell)**
+**Codex**
 
-```powershell
-git clone https://github.com/rewq179/korean-humanizer.git "$HOME\.claude\skills\korean-humanizer"
+```bash
+git clone https://github.com/rewq179/korean-humanizer.git "$HOME/.agents/skills/korean-humanizer"
 ```
 
-한 프로젝트에서만 쓰려면 그 프로젝트의 `.claude/skills/korean-humanizer`에 내려받으면 됩니다.
+[Agent Skills](https://agentskills.io) 형식을 지원하는 다른 에이전트에서는 그 도구의 스킬 폴더에 `korean-humanizer`라는 이름으로 내려받으면 됩니다.
+
+한 프로젝트에서만 쓰려면 프로젝트 안의 `.claude/skills/`(Claude Code)나 `.agents/skills/`(Codex)에 넣습니다.
 
 문장부호와 번역투를 찾는 스캐너는 Python 3로 실행하며 추가 패키지가 필요 없습니다. Python이 없으면 스캐너 단계만 건너뜁니다.
 
 ## 사용법
 
-Claude Code에서 평소 말하듯 요청하거나 `/korean-humanizer`로 부릅니다.
+평소 말하듯 요청하면 됩니다. 이름으로 직접 부를 때는 Claude Code에서 `/korean-humanizer`, Codex에서 `$korean-humanizer`를 입력합니다.
 
 | 요청 예 | 하는 일 |
 |---|---|
