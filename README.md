@@ -73,6 +73,8 @@ git clone https://github.com/rewq179/korean-humanizer.git "$HOME/.agents/skills/
 | 문장 구조 | 똑같은 문장 길이, 3개씩 나열 | [structure](references/structure-patterns.md) |
 | 번역투 | `~에 있어서`, `~되어진다` | [translation-ese](references/translation-ese-patterns.md) |
 
+원문에 빠진 내용이 있으면 지어내지 않고 「확인이 필요한 곳」에 적습니다. 예를 들어 어떤 오류를 고쳤는지, 어떻게 시간을 줄였는지가 없는 문장입니다.
+
 고친 뒤에는 숫자, 고유명사, 인과관계, 긍정과 부정, 인용문, 결론, 격식, 시제가 원문과 같은지 확인합니다. 어절이 절반 넘게 바뀌면 결과를 바로 내지 않고 다시 할지 묻습니다.
 
 ## 스캐너만 쓰기

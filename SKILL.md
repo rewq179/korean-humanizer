@@ -34,7 +34,7 @@ If a reference document gives a per-pattern count threshold (e.g. 2 or more in t
 
 ## 자연도 등급
 
-Grade the **input source** by the number of items that exceed the severity thresholds. Count only what is confirmed after reading the scanner WARNs and the pattern sections. Judge from the top. For the output, append the rescan WARN count and change rate to the verdict line instead of a grade — grading the output would make every fixed text an A and the grades would stop distinguishing.
+Grade the **input source** by the number of items that exceed the severity thresholds. Count only what is confirmed after reading the scanner WARNs and the pattern sections. Judge from the top. One item is one confirmed occurrence. When a pattern has a repetition threshold, count its occurrences only once the threshold is met. If two patterns match the same words, count only the more specific one. Leave edits the user requested below the threshold, and the 문맥 점검 findings of §절차 3, out of the grade. For the output, append the rescan WARN count and change rate to the verdict line instead of a grade — grading the output would make every fixed text an A and the grades would stop distinguishing.
 
 | 등급 | 조건 |
 |------|------|
@@ -71,8 +71,9 @@ Reading scope: for only the patterns where a fix candidate was found, search for
    - If the input is an AI instruction or skill document that uses the `**항목** — 설명` format as its standard, do not count `EMDASH`
    - If the scanner does not run (no Python, unsupported format), skip it and leave one line in the report
 3. **Rewrite** — apply severity thresholds to AI patterns. Preserve technical terms, English phrases and every distinct item in a list. For short UI strings, count over the whole batch
-   - Even with no hits, read each sentence with its neighbors for repeated words or endings and chains of `것` (pattern 21). If the user explicitly requested repetition fixes, address even one redundant pair without inflating the grade
-3.5. **Concision pass** — reread the rewrite from the start and, per sentence or table row, delete only what falls under the three below.
+   - Even with no hits, read each sentence with its neighbors for repeated words or endings and chains of `것` (pattern 21). If the user explicitly requested repetition fixes, address even one redundant pair without inflating the grade. Likewise, join even one choppy pair when the user asks for smoother flow
+   - **문맥 점검** — in connected prose (essays, cover letters, reports, explanations), look for a vague statement, a logic gap between neighboring sentences, or a list whose topic is never stated. For a candidate, read `## 문맥 점검` in `references/structure-patterns.md`. Add only facts and links found in the source or in material the user supplied; otherwise keep the wording and name the missing information in the report. Skip this for "문체만", UI text, terse fragments, tables and instruction steps
+3.5. **Concision pass** — reread the rewrite from the start and, per sentence, table row and paragraph, delete only what falls under the three below. In a paragraph, look for sentences that do the same job. In a definition, keep the meaning and what sets the term apart. Keep the only statement of a fact, a link or a list topic.
    1. For explanations and worked examples, use only this item. Remove a restatement only if the same fact remains nearby and the reader can still follow every step. Keep a repeated fact that serves a different purpose, such as a standalone answer
    2. Modifiers, asides and background explanation whose removal would not change the reader's judgment
    3. A supporting sentence attached to a self-evident conclusion. If the conclusion is counterintuitive, keep the support
@@ -86,7 +87,7 @@ Reading scope: for only the patterns where a fix candidate was found, search for
    - Core claim and conclusion identical
    - Register identical. Compare first-person forms and endings with nearby text by the same speaker in the same role. A question, a label and its answer can differ
    - Tense and certainty identical (planned/done, plan/decision). For example, shortening "~할 예정이라" to "~바뀌어" turns a change that has not happened yet into a completed one
-5. **Change-rate guard** — the proportion of eojeol (space-delimited words) changed relative to the source. Do not count eojeol changed only in spacing or punctuation, eojeol where a space before a particle was closed up, or eojeol deleted in 3.5. Write deleted eojeol separately on the verdict line as "삭제 N어절"
+5. **Change-rate guard** — the proportion of eojeol (space-delimited words) changed relative to the source. Count inserted eojeol too, including facts added in 문맥 점검. Do not count eojeol changed only in spacing or punctuation, eojeol where a space before a particle was closed up, or eojeol deleted in 3.5. Write deleted eojeol separately on the verdict line as "삭제 N어절"
    - Under 30%: continue to step 6 without a rate warning
    - 30~50%: append "변경률 N%, 의미 보존 재확인 권장" to the report's verdict line. Do not put it in the polished text body
    - Over 50%: do not output the result; ask whether to redo it conservatively. If the user agrees, retry within 30%
@@ -107,7 +108,7 @@ Write the verdict first. No emoji.
 ㅤ
 
 **◆ 감지한 패턴** (심각도 순)
-1. 패턴 25 번역투 「에 대해」 [S1] — "…에 대해 논의했다" 외 2곳. 조사 하나로 충분한 자리에 영어 about을 옮긴 형태
+1. 패턴 27 번역투 「에 있어서」 [S1] — "운영에 있어서 필요한…". 조사 「에」로 충분한 자리
 2. …
 
 ㅤ
@@ -133,14 +134,14 @@ Write the verdict first. No emoji.
 
 - Merge the results of the three steps into one report. After the first-line verdict, append "표기 N건, 맞춤법 N건", and do not output the two check documents' own verdict lines, unified text or corrected text separately
 - 「다듬은 글」 is the single final text reflecting all three steps. For a step with 0 items, write only a note like "표기 0건" on the verdict line instead of a section
-
+- When 문맥 점검 found missing information, add a `**◆ 확인이 필요한 곳**` section before 「다듬은 글」 with the quote and what is missing, one line each. Omit it when there is none
 - For each pattern, a source quote + one line of reason. For `과학적` patterns, add the reference document's figures to the reason
 - For grade A, start with "자연도 A — 손볼 곳이 거의 없다" and leave below-threshold AI patterns as suggestions. Complete explicit corrections and the applicable step 6 checks regardless of grade
-- For 1~2 sentences, state the context limit and restrict AI pattern analysis to 문장부호(1~5, 7, 41, 42), 어휘(14~20, 37~39, 44, 50), local repetition (21) and 띄어쓰기(8~10)
+- For 1~2 sentences, state the context limit and restrict AI pattern analysis to 문장부호(1~5, 7, 41, 42), 어휘(14~20, 37~39, 44, 50), local repetition (21), 띄어쓰기(8~10) and any 번역투 pattern rated S1
 
 ## 예시
 
-`examples/before-N.md` / `after-N.md` — 1 formal educational text, 2 mixed patterns, 3 translationese report (severity output), 4 closing clichés, `~적 N` and `~것이다` (naturalness-grade output). The examples' output format is the original as is, so follow §출력 for format.
+`examples/before-N.md` / `after-N.md` — 1 formal educational text, 2 mixed patterns, 3 translationese report (severity output), 4 closing clichés, `~적 N` and `~것이다` (naturalness-grade output). The examples are the upstream originals as is. Follow §출력 for format, and follow §절차 4 where an example changes certainty, tense or register.
 
 ## 출처
 
