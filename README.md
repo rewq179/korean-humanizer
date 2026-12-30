@@ -103,7 +103,7 @@ examples/     교정 전후 예시
 
 ## 출처와 라이선스
 
-[MIT License](LICENSE)로 배포합니다. 원저작자의 저작권 표시와 가져온 범위는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 있습니다. 패턴 1~13은 [KatFishNet 논문](https://arxiv.org/abs/2503.00032)의 측정값을 참고했습니다.
+[MIT License](LICENSE)로 배포합니다. 원저작자의 저작권 표시와 가져온 범위는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 있습니다. 패턴 1~5와 8~13은 [KatFishNet 논문](https://arxiv.org/abs/2503.00032)의 측정값을 참고했습니다.
 
 | 프로젝트 | 가져온 것 |
 |---|---|

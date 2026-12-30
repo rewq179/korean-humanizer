@@ -33,7 +33,7 @@
 
 ## 문체 구분
 
-원칙/허용이 갈리는 항목(보조용언·느낌표)에만 쓴다. 아라비아 숫자 뒤 단위명사는 붙이든 띄우든 허용이라 문체와 무관하게 지적하지 않는다 — 한 문서 안 혼용은 `../style/GUIDE.md`, 일괄 띄움은 `korean-humanizer` 패턴 10 범위다.
+원칙/허용이 갈리는 항목(`-아/어` 뒤 보조용언, 느낌표)에만 쓴다. 아라비아 숫자 뒤 단위명사는 붙이든 띄우든 허용이라 문체와 무관하게 지적하지 않는다 — 한 문서 안 혼용은 `../style/GUIDE.md`, 일괄 띄움은 `korean-humanizer` 패턴 10 범위다.
 
 | 구분 | 해당 글 | 허용형 처리 |
 |------|---------|-------------|
@@ -96,4 +96,4 @@
 
 ## 출처
 
-DaleSeo/korean-skills `ae12ba2`(2026-05-04, grammar-checker v1.0.1, MIT — `THIRD_PARTY_NOTICES.md`). `examples/`는 원본 그대로이고, `SKILL.md`·`references/`는 AI 실행용으로 압축했다.
+DaleSeo/korean-skills `ae12ba2`(2026-05-04, grammar-checker v1.0.1, MIT — `THIRD_PARTY_NOTICES.md`). `examples/`는 원본 그대로이고, 이 파일과 `references/`는 AI 실행용으로 압축했다.

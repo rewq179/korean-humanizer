@@ -7,7 +7,7 @@ description: 한국어 글의 AI 문체·번역투를 의미를 보존해 고치
 
 Do not change the source's meaning, facts or register. User and repository instructions (document standards, UI-text rules, etc.) take precedence over this skill. `grammar/GUIDE.md` is the source of truth for spell checking and `style/GUIDE.md` for notation unification within a document; this skill chains the two at §절차 6.
 
-Verification class: patterns 1~13 are `과학적` (KatFishNet, arXiv 2503.00032v4 measurements), the rest are `경험적` (community observation).
+Verification class: patterns 1~5 and 8~13 are `과학적` (KatFishNet, arXiv 2503.00032v4 measurements), the rest are `경험적` (community observation).
 
 ## 요청 판별
 
@@ -49,10 +49,10 @@ The reference documents are the single source for pattern details (detection, fi
 
 | 카테고리 | 패턴 | 문서 |
 |----------|------|------|
-| 문장부호 | 1~7, 41, 42 | `references/punctuation-patterns.md` |
+| 문장부호 | 1~5, 7, 41, 42 | `references/punctuation-patterns.md` |
 | 띄어쓰기 | 8~10 | `references/spacing-patterns.md` |
 | 품사 다양성 | 11~13 | `references/pos-patterns.md` |
-| 어휘 | 14~20, 37~39, 44 | `references/vocabulary-patterns.md` |
+| 어휘 | 14~20, 37~39, 44, 50 | `references/vocabulary-patterns.md` |
 | 구조 | 21~24, 49 | `references/structure-patterns.md` |
 | 번역투 | 25~36, 40, 43, 45~48 | `references/translation-ese-patterns.md` |
 
@@ -66,7 +66,7 @@ Reading scope: for only the patterns where a fix candidate was found, search for
 2. **Detection** — first judge mechanically with the scanner, then scan the 6 categories in the order above for candidates. Confirm each candidate's pattern number and severity by reading that pattern's section per the reading scope in §패턴 지도
    - Run: `python -X utf8 <skill folder>/scripts/slop_scan.py <파일> --info`, where `<skill folder>` is the absolute path of the folder containing this SKILL.md. Use `python3` if `python` is not available. For narrative text (blog, report, essay), add `--prose`. Save text received in conversation to a temporary `.md` file and pass that
    - Keep raw WARN totals separate from the grade. Check WARN and INFO against the original sentence. Count only in-scope matches after applying the mapped section's thresholds and exceptions. Keep `DIVIDE` in formulas (`12 ÷ 3 = 4`). Apply §심각도 to `TL_TONGHAYEO`
-   - Mapping: `EMDASH`·`MIDDOT_*` → 41, `STAR`·`EMOJI` → 42 (`JUDGE_MARK` is an exception and not counted when a legend exists), `TL_TONGHAYEO` → 26, `TL_ISSEO` → 27, `TL_DOEEOJI` → 31, `TL_HALSUITDA` → 33, `TL_DAEBI_SANGI` → 43, `TL_HALFTRUE`·`TL_LAYER`·`TL_WINDOW` → 45, `TL_READAS`·`TL_EXPLAINED` → 46, `PROSE_LESSON`·`PROSE_NOTJUST` → 37, `PROSE_THINK` → 44, `PROSE_CONNECTOR` → 23, `PROSE_EMPTY_EMPH` → 38
+   - Mapping: `EMDASH`·`MIDDOT_*` → 41, `STAR`·`EMOJI` → 42 (`JUDGE_MARK` is an exception and not counted when a legend exists), `TL_TONGHAYEO` → 26, `TL_ISSEO` → 27, `TL_DOEEOJI` → 31, `TL_HALSUITDA` → 33, `TL_DAEBI_SANGI` → 43, `TL_HALFTRUE`·`TL_LAYER`·`TL_WINDOW` → 45, `TL_READAS`·`TL_EXPLAINED` → 46, `PROSE_LESSON` → 37, `PROSE_NOTJUST` → 50, `PROSE_THINK` → 44, `PROSE_CONNECTOR` → 23, `PROSE_EMPTY_EMPH` → 38
    - For `PARTICLE_SPACE`, keep a determiner after a label (`[안내] 이 기능은`). If the particle belongs to the preceding word (`API 를` → `API를`), report a spelling error here even when skipping step 6
    - If the input is an AI instruction or skill document that uses the `**항목** — 설명` format as its standard, do not count `EMDASH`
    - If the scanner does not run (no Python, unsupported format), skip it and leave one line in the report
@@ -136,7 +136,7 @@ Write the verdict first. No emoji.
 
 - For each pattern, a source quote + one line of reason. For `과학적` patterns, add the reference document's figures to the reason
 - For grade A, start with "자연도 A — 손볼 곳이 거의 없다" and leave below-threshold AI patterns as suggestions. Complete explicit corrections and the applicable step 6 checks regardless of grade
-- For 1~2 sentences, state the context limit and restrict AI pattern analysis to 문장부호(1~7, 41, 42), 어휘(14~20, 37~39, 44), local repetition (21) and 띄어쓰기(8~10)
+- For 1~2 sentences, state the context limit and restrict AI pattern analysis to 문장부호(1~5, 7, 41, 42), 어휘(14~20, 37~39, 44, 50), local repetition (21) and 띄어쓰기(8~10)
 
 ## 예시
 

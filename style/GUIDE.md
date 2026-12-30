@@ -57,7 +57,7 @@
 | 4 | 인용·강조 | ""/''/「」 | `references/quotation-emphasis.md` |
 | 4 | 날짜·시간·링크·각주 | 2026년 1월 27일/2026.01.27, "여기"/`[제목](URL)` | `references/datetime-reference.md` |
 
-`korean-humanizer` 패턴 24와 방향이 반대다 — 이 문서는 **한 단락 안 무작위 혼용**, korean-humanizer는 **글 전체의 과잉 균일**을 본다. 둘 다 돌리면 korean-humanizer → 이 문서 순서.
+`korean-humanizer` 패턴 24(경어체 균일성)와의 경계와 적용 순서는 `references/tone-consistency.md`의 마지막 절을 따른다. 참조 문서의 `표기 N`은 본문의 `패턴 N`과 다른 번호다.
 
 ## 절차
 
